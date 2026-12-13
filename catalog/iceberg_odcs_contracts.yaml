@@ -1,0 +1,60 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: sis-silver-ledger-events
+status: active
+domain: streaming-lakehouse-fde
+owner: data-platform-fde
+tables:
+  - name: sis_silver.ledger_events_silver
+    format: iceberg-v2
+    primaryKey:
+      - entity_pk
+    partitionBy:
+      - partition_key
+    columns:
+      - name: entity_pk
+        type: STRING
+        required: true
+        unique: true
+      - name: event_id
+        type: STRING
+        required: true
+      - name: op
+        type: STRING
+        required: true
+        allowedValues: ["c", "u", "d", "r"]
+      - name: source_ts_ms
+        type: LONG
+        required: true
+      - name: lsn
+        type: LONG
+        required: true
+      - name: amount_decimal
+        type: DECIMAL(18,4)
+        required: true
+      - name: partition_key
+        type: STRING
+        required: true
+  - name: sis_silver.ledger_tombstones
+    format: iceberg-v2
+    primaryKey:
+      - entity_pk
+    columns:
+      - name: entity_pk
+        type: STRING
+        required: true
+        unique: true
+      - name: deleted_source_ts_ms
+        type: LONG
+        required: true
+      - name: deleted_lsn
+        type: LONG
+        required: true
+      - name: deleted_event_id
+        type: STRING
+        required: true
+wapAuditPolicy:
+  decimalTolerance: "0.0000"
+  maxNullPrimaryKeys: 0
+  maxDuplicatePrimaryKeys: 0
+  maxVolumeDriftRatio: "0.2500"

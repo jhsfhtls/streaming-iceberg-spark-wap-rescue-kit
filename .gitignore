@@ -1,0 +1,32 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+uv.lock
+
+# Local state, warehouses & Spark/Iceberg runtime artifacts
+.sis-kit/
+warehouse/
+spark-warehouse/
+derby.log
+metastore_db/
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# --- AI SATELLITE SHIELD ---
+CLAUDE.md
+.windsurfrules
+.cursor/
+.github/copilot-instructions.md

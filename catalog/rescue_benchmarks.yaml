@@ -1,0 +1,18 @@
+version: "1.0"
+seed: 42
+small_files:
+  initial_file_count: 500
+  min_reduction_ratio: "10.0"
+  target_file_size_mb: 16
+  expire_snapshots_retain_last: 2
+skew_join:
+  fact_rows: 100000
+  dim_rows: 1000
+  hot_key: "CUST-WHALE-0001"
+  hot_key_ratio: "0.9000"
+  salt_buckets: 16
+  max_skew_ratio_after_rescue: "2.50"
+optimistic_concurrency:
+  workers: 4
+  max_retries: 5
+  backoff_base_ms: 25

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streaming-iceberg-spark-wap-rescue-kit"
+version = "0.1.0"
+description = "Open-Core Data FDE kit for out-of-order CDC -> Apache Iceberg v2, atomic WAP, time-travel rollback, and cluster rescue benchmarks."
+readme = "README.md"
+requires-python = "==3.12.*"
+license = { text = "MIT" }
+dependencies = [
+    "pyiceberg==0.12.0",
+    "pyarrow==26.0.1",
+    "sqlalchemy==2.1.10",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "types-pyyaml==6.0.12.20261206",
+]
+spark = [
+    "pyspark==3.5.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+packages = ["sis_kit"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "spark: tests requiring PySpark and JDK 17 runtime",
+    "live: tests requiring Docker stack (Redpanda/MinIO/REST)",
+]

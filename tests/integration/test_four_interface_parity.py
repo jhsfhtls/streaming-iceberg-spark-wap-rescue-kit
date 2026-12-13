@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import gc
 import json
 import shutil
+import uuid
 from decimal import Decimal
 from pathlib import Path
 
@@ -160,7 +162,7 @@ def test_sdk_rest_mcp_parity_and_rollback(tmp_path: Path) -> None:
 
 def test_cli_e2e_and_shield_exit_code_2(tmp_path: Path) -> None:
     runner = CliRunner()
-    wh_dir = Path.home() / ".sis-kit" / f"cli_t_{tmp_path.name[:16]}"
+    wh_dir = Path.home() / ".sis-kit" / f"cli_t_{uuid.uuid4().hex[:8]}"
     jsonl_path = tmp_path / "wap_rows.jsonl"
     jsonl_path.write_text(
         "\n".join(json.dumps(r) for r in _sample_rows("100.0000")) + "\n", encoding="utf-8"
@@ -240,4 +242,5 @@ def test_cli_e2e_and_shield_exit_code_2(tmp_path: Path) -> None:
         )
         assert r_bad.exit_code == 2
     finally:
+        gc.collect()
         shutil.rmtree(wh_dir, ignore_errors=True)

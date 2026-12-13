@@ -15,7 +15,14 @@ dependencies = [
     "sqlalchemy==2.1.10",
     "pydantic==2.14.4",
     "pyyaml==6.0.4",
+    "typer==0.29.3",
+    "fastapi==0.168.0",
+    "uvicorn==0.56.0",
 ]
+
+[project.scripts]
+sis = "sis_kit.cli:app"
+sis-mcp = "sis_kit.mcp.server:main"
 
 [project.optional-dependencies]
 dev = [
@@ -24,6 +31,7 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "types-pyyaml==6.0.12.20261206",
+    "httpx==0.29.0",
 ]
 spark = [
     "pyspark==3.5.5",
